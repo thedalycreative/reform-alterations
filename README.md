@@ -239,13 +239,13 @@ Brand colours are CSS variables at the top of the `<style>` block:
 
 ## ✅ Pre-launch checklist
 
-- [x] Add real phone and email (D'arcy Coad: 0411 017 875, coad.darcy@gmail.com)
-- [ ] Add Instagram or other social links when ready (footer)
+- [x] Add real phone and email (D'arcy Coad: 0411 017 875, reformalterations@gmail.com)
+- [x] Add Instagram [@reformalterations](https://instagram.com/reformalterations) (footer)
+- [x] Custom domain [reformalterations.com](https://reformalterations.com)
 - [ ] Confirm studio hours (footer)
 - [ ] Connect the quote form with `FORM_ENDPOINT`
 - [ ] Confirm GST treatment and add a note to the price list
 - [ ] Recheck competitor pricing before finalising public rates
-- [ ] Add a custom domain in Vercel
 
 ## 🗺️ Roadmap ideas
 
@@ -257,7 +257,7 @@ Brand colours are CSS variables at the top of the `<style>` block:
 ## 📞 Contact
 
 **D'arcy Coad**, RE:FORM Alterations & Tailoring, Belmont WA
-📱 [0411 017 875](tel:+61411017875) · ✉️ [coad.darcy@gmail.com](mailto:coad.darcy@gmail.com)
+📱 [0411 017 875](tel:+61411017875) · ✉️ [reformalterations@gmail.com](mailto:reformalterations@gmail.com) · 📸 [@reformalterations](https://instagram.com/reformalterations) · 🌐 [reformalterations.com](https://reformalterations.com)
 
 ## 📄 Licence
 
