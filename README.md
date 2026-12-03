@@ -192,7 +192,8 @@ reform-alterations/
 ├── index.html               # The whole site: markup, styles and script
 ├── reform-logo.png          # Hero logo (transparent, 1000 px)
 ├── reform-logo-small.png    # Nav and footer logo (500 px)
-├── favicon.png              # Browser tab icon (star from the logo)
+├── favicon.ico / favicon-32.png / favicon.png  # Tab icons: cream "R" with golden colon
+├── apple-touch-icon.png     # Home-screen icon for iPhone and iPad
 ├── vercel.json              # Static hosting config
 ├── docs/
 │   └── media/               # README screenshots and GIFs (not used by the site)
