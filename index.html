@@ -362,10 +362,11 @@ footer .legal{grid-column:1/-1;border-top:1px solid var(--line);padding-top:18px
       <label class="full">What needs doing?<textarea id="f-msg" name="message" rows="6" placeholder="e.g. 2 pairs of work trousers to hem, a dress strap to shorten, needed by 12 December"></textarea></label>
       <label>Needed by (optional)<input id="f-date" name="date" type="date"></label>
       <div style="display:flex;align-items:end"><button class="btn solid" type="submit" style="width:100%">Send request</button></div>
+      <input id="f-hp" name="_honey" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <p class="full" id="ferr" role="alert" style="color:var(--gold);margin:0"></p>
     </form>
     <div class="sent" id="sent">
-      <h3>Thanks, nearly done!</h3>
+      <h3 id="sentTitle">Thanks, nearly done!</h3>
       <p id="sentMsg">Your email app should open with your request ready to send. If it doesn't, copy the message below and email it to <b>reformalterations@gmail.com</b> or call <b>0411 017 875</b>.</p>
       <pre id="sentBody"></pre>
       <button class="btn solid" id="copyBtn" type="button">Copy message</button>
@@ -415,7 +416,8 @@ footer .legal{grid-column:1/-1;border-top:1px solid var(--line);padding-top:18px
 <script>
 {
   // Set this to a form service URL (e.g. Formspree) to receive requests directly. Left blank, the form opens an email instead.
-  const FORM_ENDPOINT = '';
+  // FormSubmit (formsubmit.co) emails each request to the business inbox. No account needed; the first request triggers a one-time activation email.
+  const FORM_ENDPOINT = 'https://formsubmit.co/ajax/reformalterations@gmail.com';
   const EMAIL = 'reformalterations@gmail.com';
   const PRICES = [
     ['trousers','Standard trouser hem',25],['trousers','Jeans hem (original finish kept)',35],['trousers','Trouser taper',45],['trousers','Trouser waist adjustment',40],['trousers','Shorts hem',25],['trousers','Trouser zip replacement',45],
@@ -494,12 +496,26 @@ footer .legal{grid-column:1/-1;border-top:1px solid var(--line);padding-top:18px
     body = `Name: ${data.name}\nPhone: ${data.phone}\nEmail: ${data.email}\nSuburb: ${data.suburb}\nType of work: ${data.type}\nDrop-off or mobile: ${data.mode}\nNeeded by: ${data.neededBy || 'Not specified'}\n\n${data.message}`;
     if (FORM_ENDPOINT) {
       try {
-        const r = await fetch(FORM_ENDPOINT, {method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body:JSON.stringify(data)});
-        if (!r.ok) throw new Error();
+        const payload = {
+          'Name': data.name, 'Phone': data.phone, 'Email': data.email || 'Not given', 'Suburb': data.suburb || 'Not given',
+          'Type of work': data.type, 'Drop-off or mobile': data.mode, 'Needed by': data.neededBy || 'Not specified', 'Details': data.message || '(none)',
+          _subject: 'New quote request – ' + data.name, _template: 'table', _captcha: 'false', _honey: $('f-hp').value
+        };
+        if (data.email) payload._replyto = data.email;
+        const btn = e.submitter || $('qform').querySelector('button[type=submit]');
+        btn.disabled = true; btn.textContent = 'Sending…';
+        const r = await fetch(FORM_ENDPOINT, {method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body:JSON.stringify(payload)});
+        const res = await r.json().catch(() => ({}));
+        btn.disabled = false; btn.textContent = 'Send request';
+        if (!r.ok || String(res.success) !== 'true') throw new Error(res.message || 'send failed');
+        $('sentTitle').textContent = 'Request sent!';
         $('sentMsg').textContent = "Thanks! We've received your request and will reply with an itemised quote soon.";
         $('sentBody').hidden = true; $('copyBtn').hidden = true;
         $('qform').style.display = 'none'; $('sent').style.display = 'block'; return;
-      } catch (err) { /* fall back to email below */ }
+      } catch (err) {
+        const btn = $('qform').querySelector('button[type=submit]'); btn.disabled = false; btn.textContent = 'Send request';
+        /* fall back to email below */
+      }
     }
     $('sentBody').textContent = body;
     $('qform').style.display = 'none'; $('sent').style.display = 'block';

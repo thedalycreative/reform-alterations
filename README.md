@@ -243,7 +243,7 @@ Brand colours are CSS variables at the top of the `<style>` block:
 - [x] Add Instagram [@reformalterations](https://instagram.com/reformalterations) (footer)
 - [x] Custom domain [reformalterations.com](https://reformalterations.com)
 - [ ] Confirm studio hours (footer)
-- [ ] Connect the quote form with `FORM_ENDPOINT`
+- [x] Connect the quote form with `FORM_ENDPOINT` (FormSubmit, activate via the one-time email)
 - [ ] Confirm GST treatment and add a note to the price list
 - [ ] Recheck competitor pricing before finalising public rates
 
