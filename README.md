@@ -5,7 +5,7 @@
 
 <p align="center">
   <a href="https://reform-alterations.vercel.app">
-    <img src="https://readme-typing-svg.demolab.com?font=Oleo+Script&weight=700&size=30&duration=3000&pause=900&color=FFC107&center=true&vCenter=true&width=640&lines=Clothes+that+fit+like+they+were+made+for+you;Hems%2C+tapers+%26+suit+fitting;Bridal+%26+formalwear+alterations;At-home+fittings+across+Perth's+east" alt="Typing animation: Clothes that fit like they were made for you">
+    <img src="https://readme-typing-svg.demolab.com?font=Oleo+Script&weight=700&size=30&duration=3000&pause=900&color=FFC107&center=true&vCenter=true&width=640&lines=Clothes+that+fit+like+they+were+made+for+you;Hems%2C+tapers+%26+suit+fitting;Bridal+%26+formalwear+alterations;Op+shop+finds%2C+tailored+to+fit;At-home+fittings+across+Perth's+east" alt="Typing animation: Clothes that fit like they were made for you">
   </a>
 </p>
 
@@ -44,7 +44,7 @@
 
 ## ✂️ About
 
-**RE:FORM** is a home-based alterations and tailoring studio in **Belmont, Western Australia**. It offers everyday alterations, specialist tailoring and a mobile service with at-home fittings, collection and delivery. The work is backed by an honours qualification in fashion and textiles.
+**RE:FORM** is the home-based alterations and tailoring studio of **D'arcy Coad** in **Belmont, Western Australia**. It offers everyday alterations, specialist tailoring and a mobile service with at-home fittings, collection and delivery. The work is backed by an honours qualification in fashion and textiles.
 
 This repository holds the business's one-page marketing website. It's plain HTML, CSS and JavaScript in a single `index.html`, with no framework, no build step and no dependencies. Push to `main` and Vercel deploys it.
 
@@ -55,6 +55,7 @@ This repository holds the business's one-page marketing website. It's plain HTML
 | 🎯 | **Brand-matched design** | Charcoal, cream, tawny and sand palette from the brand handoff, with Oleo Script headings and Montserrat body text |
 | 🏷️ | **Filterable price list** | All 17 standard services shown as "from" prices on price-tag cards, filtered by trousers, dresses, shirts and jackets, or repairs |
 | 🧮 | **Live price estimator** | Customers add garments, pick drop-off, collection or at-home fitting, choose a distance band and toggle express. Applies the $20 minimum charge, the +50% express loading and the $60 home-fitting minimum |
+| 🧥 | **Op shop finds feature** | A featured band for second-hand buyers: eight popular fixes with prices pulled live from the main price list, plus a tailor's "before you buy" checklist |
 | 🚗 | **Mobile service pricing** | Distance-band table (within 5 km, 5–10 km, 10–15 km, beyond 15 km) with what each option includes |
 | 📝 | **Quote request form** | Validates name and phone, pulls in the estimate, then sends to a form service or falls back to opening an email |
 | ❓ | **FAQ** | Payment, deposits, quote changes in both directions, rework and specialist garments, using native `<details>` |
@@ -76,11 +77,14 @@ This repository holds the business's one-page marketing website. It's plain HTML
 </table>
 
 <details>
-<summary><b>More screenshots</b> (price list, mobile service, estimator, full page)</summary>
+<summary><b>More screenshots</b> (price list, op shop finds, mobile service, estimator, full page)</summary>
 <br>
 
 **Price list**
 <img src="docs/media/price-list.png" alt="Price list section with filter buttons and price-tag cards">
+
+**Op shop finds**
+<img src="docs/media/op-shop.png" alt="Op shop feature section with popular fixes and a before-you-buy checklist">
 
 **Mobile tailoring**
 <img src="docs/media/mobile-service.png" alt="Mobile tailoring section with distance fee table and service areas">
@@ -212,6 +216,8 @@ const PRICES = [
 
 Categories are `trousers`, `dresses`, `tops` and `repairs`. Mobile fees live in `MOBILE` just below it (`null` means "by quote").
 
+The op shop section lists its fixes in `OPSHOP` by **label only** and looks up each price in `PRICES`, so it always matches the price list. A label that doesn't exactly match a `PRICES` entry is skipped.
+
 ### Quote form
 
 By default the form opens the customer's email app with their request filled in. To receive submissions directly, create a free form at a service like [Formspree](https://formspree.io), then paste its endpoint into:
@@ -233,9 +239,8 @@ Brand colours are CSS variables at the top of the `<style>` block:
 
 ## ✅ Pre-launch checklist
 
-- [ ] Replace placeholder phone `0400 000 000` (footer)
-- [ ] Replace placeholder email `hello@reformalterations.com.au` (footer and `EMAIL` in the script)
-- [ ] Replace placeholder Instagram `@reform.alterations` (footer)
+- [x] Add real phone and email (D'arcy Coad: 0411 017 875, coad.darcy@gmail.com)
+- [ ] Add Instagram or other social links when ready (footer)
 - [ ] Confirm studio hours (footer)
 - [ ] Connect the quote form with `FORM_ENDPOINT`
 - [ ] Confirm GST treatment and add a note to the price list
@@ -248,6 +253,11 @@ Brand colours are CSS variables at the top of the `<style>` block:
 - Before-and-after gallery of real work
 - Google Business Profile reviews (real ones only)
 - `LocalBusiness` structured data for local SEO
+
+## 📞 Contact
+
+**D'arcy Coad**, RE:FORM Alterations & Tailoring, Belmont WA
+📱 [0411 017 875](tel:+61411017875) · ✉️ [coad.darcy@gmail.com](mailto:coad.darcy@gmail.com)
 
 ## 📄 Licence
 

@@ -118,6 +118,26 @@ form .full{grid-column:1/-1}
 form input,form select,form textarea{border-color:#3a3631;background:#181714;color:var(--ink)}
 .sent{display:none;background:var(--card);border:1px solid var(--gold);border-radius:18px;padding:24px;margin-top:24px;max-width:860px}
 .sent pre{white-space:pre-wrap;background:#0B0B0B;padding:14px;border-radius:10px;font-size:14px}
+/* op shop */
+.op{background:var(--gold);color:#0B0B0B}
+.op h2,.op h3{color:#0B0B0B}.op .lede{color:#3a2e00}
+.opgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:8px}
+.fixes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px 0 26px}
+.fix{background:#0B0B0B;color:var(--ink);border-radius:14px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.fix b{flex:none;color:var(--gold);white-space:nowrap}
+.fix small{display:block;color:var(--mut);font-size:13px}
+.tag{position:relative;background:#FFF3E3;border-radius:18px;padding:26px 26px 22px;box-shadow:0 6px 0 #c99700}
+.tag::before{content:"";position:absolute;top:18px;right:22px;width:16px;height:16px;border-radius:50%;background:var(--gold);box-shadow:inset 0 0 0 3px #0B0B0B}
+.tag ul{list-style:none;padding:0;margin:8px 0 0}
+.tag li{padding:9px 0;border-top:1.5px dashed #c8b796;font-size:15px}
+.tag li:first-child{border-top:0}
+.tag .yes{font-weight:700}.tag .no{font-weight:700;color:#8a3b12}
+.op .btn.solid{background:#0B0B0B;color:var(--ink);border-color:#0B0B0B}
+.op .btn.ghost{color:#0B0B0B;border-color:#0B0B0B}
+.op .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.contactrow{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+@media(max-width:900px){.opgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.fixes{grid-template-columns:minmax(0,1fr)}}
 /* faq & footer */
 details{border-bottom:1px solid var(--line);padding:16px 0}
 summary{cursor:pointer;font-weight:700;font-size:17px;min-height:28px}
@@ -139,6 +159,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid var(--line);padding-top:18px
     <a href="#top" aria-label="RE:FORM home"><img src="reform-logo-small.png" alt="RE:FORM Alterations &amp; Tailoring"></a>
     <ul>
       <li><a href="#services">Services</a></li>
+      <li><a href="#opshop">Op shop finds</a></li>
       <li><a href="#prices">Prices</a></li>
       <li><a href="#mobile">Mobile tailoring</a></li>
       <li><a href="#estimate">Estimate</a></li>
@@ -169,7 +190,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid var(--line);padding-top:18px
 <section class="band" id="services">
   <div class="wrap">
     <h2>What we do</h2>
-    <p class="lede">From a quick hem to restructuring a suit, every job gets the same care: measured properly, sewn properly, finished properly.</p>
+    <p class="lede">RE:FORM is the studio of D&#8217;arcy Coad, an honours graduate in fashion and textiles. From a quick hem to restructuring a suit, every job gets the same care: measured properly, sewn properly, finished properly.</p>
     <div class="cards">
       <article class="card">
         <svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25" fill="#FFC107"/><path d="M17 12h18l-2 30h-5l-2-18-2 18h-5z" fill="#0B0B0B"/><path d="M14 38h24" stroke="#FFF3E3" stroke-width="2" stroke-dasharray="3 3"/></svg>
@@ -189,6 +210,36 @@ footer .legal{grid-column:1/-1;border-top:1px solid var(--line);padding-top:18px
         <ul><li>At-home measuring, fitting &amp; pinning</li><li>Garment collection &amp; return delivery</li><li>Final try-on for fit-dependent work</li><li>Belmont &amp; surrounding suburbs</li></ul>
         <span class="from">From $25 + alterations</span>
       </article>
+    </div>
+  </div>
+</section>
+
+<section class="band op" id="opshop">
+  <div class="wrap">
+    <h2>Op shop find? Let&#8217;s make it fit</h2>
+    <p class="lede">The perfect jacket for $12, two sizes too big. Great jeans, too long. A vintage dress that's almost right. Bring your op shop and second-hand finds to RE:FORM and D&#8217;arcy will tailor them to fit you properly.</p>
+    <div class="opgrid">
+      <div>
+        <h3>Popular op shop fixes</h3>
+        <div class="fixes" id="opfixes"></div>
+        <p style="font-size:14px;color:#3a2e00;margin-bottom:20px">Standard starting prices, same as our main price list. Your itemised quote is confirmed when we see the garment.</p>
+        <div class="ctas">
+          <a class="btn solid" href="#estimate">Estimate my finds</a>
+          <a class="btn ghost" href="#quote">Request a quote</a>
+        </div>
+      </div>
+      <aside class="tag" aria-label="Op shop buying tips">
+        <h3>Before you buy: a tailor&#8217;s checklist</h3>
+        <ul>
+          <li><span class="yes">Easy to fix:</span> too long, a little loose at the waist or sides, sleeves too long, missing buttons, small holes or tears.</li>
+          <li><span class="yes">Check the shoulders:</span> they should fit you already. Shoulders on jackets and coats are the hardest, most costly part to change.</li>
+          <li><span class="yes">Look inside the seams:</span> extra fabric in the seam allowance means a garment can be let out a little. No allowance means it can only go smaller.</li>
+          <li><span class="no">Think twice:</span> too small overall, heavily beaded or very fragile fabric. Snap a photo and ask us before you buy.</li>
+        </ul>
+        <div class="contactrow">
+          <a class="btn solid" href="tel:+61411017875" style="background:#0B0B0B;color:#FFF3E3;border-color:#0B0B0B">Call 0411 017 875</a>
+        </div>
+      </aside>
     </div>
   </div>
 </section>
@@ -315,7 +366,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid var(--line);padding-top:18px
     </form>
     <div class="sent" id="sent">
       <h3>Thanks, nearly done!</h3>
-      <p id="sentMsg">Your email app should open with your request ready to send. If it doesn't, copy the message below and email it to <b>hello@reformalterations.com.au</b>.</p>
+      <p id="sentMsg">Your email app should open with your request ready to send. If it doesn't, copy the message below and email it to <b>coad.darcy@gmail.com</b> or call <b>0411 017 875</b>.</p>
       <pre id="sentBody"></pre>
       <button class="btn solid" id="copyBtn" type="button">Copy message</button>
     </div>
@@ -338,15 +389,14 @@ footer .legal{grid-column:1/-1;border-top:1px solid var(--line);padding-top:18px
   <div class="wrap">
     <div>
       <img src="reform-logo-small.png" alt="RE:FORM Alterations &amp; Tailoring">
-      <p>Professional alterations and tailoring, backed by an honours qualification in fashion and textiles.</p>
+      <p>Professional alterations and tailoring by D&#8217;arcy Coad, backed by an honours qualification in fashion and textiles.</p>
     </div>
     <div>
       <h3 style="font-size:22px">Contact</h3>
       <ul>
-        <!-- PLACEHOLDER contact details: replace before going live -->
-        <li>Phone: <a href="tel:+61400000000">0400 000 000</a></li>
-        <li>Email: <a href="mailto:hello@reformalterations.com.au">hello@reformalterations.com.au</a></li>
-        <li>Instagram: <a href="https://instagram.com/reform.alterations">@reform.alterations</a></li>
+        <li>D&#8217;arcy Coad</li>
+        <li>Phone: <a href="tel:+61411017875">0411 017 875</a></li>
+        <li>Email: <a href="mailto:coad.darcy@gmail.com">coad.darcy@gmail.com</a></li>
       </ul>
     </div>
     <div>
@@ -365,7 +415,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid var(--line);padding-top:18px
 {
   // Set this to a form service URL (e.g. Formspree) to receive requests directly. Left blank, the form opens an email instead.
   const FORM_ENDPOINT = '';
-  const EMAIL = 'hello@reformalterations.com.au';
+  const EMAIL = 'coad.darcy@gmail.com';
   const PRICES = [
     ['trousers','Standard trouser hem',25],['trousers','Jeans hem (original finish kept)',35],['trousers','Trouser taper',45],['trousers','Trouser waist adjustment',40],['trousers','Shorts hem',25],['trousers','Trouser zip replacement',45],
     ['dresses','Skirt hem (unlined)',35],['dresses','Dress hem (unlined)',40],['dresses','Dress hem (lined / layered)',65],['dresses','Dress side-seam adjustment',50],['dresses','Dress strap shortening',25],
@@ -386,6 +436,10 @@ footer .legal{grid-column:1/-1;border-top:1px solid var(--line);padding-top:18px
   };
   $('tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { cat = b.dataset.k; drawTickets(); } });
   drawTickets();
+
+  // op shop feature: pulls prices from PRICES so they always match
+  const OPSHOP = [['Standard trouser hem','Pants and chinos too long'],['Jeans hem (original finish kept)','Keeps the worn-in hem look'],['Dress side-seam adjustment','Take in a loose dress'],['Shirt body taper','Boxy shirt to a modern fit'],['Shirt sleeve shortening','Sleeves past your wrists'],['Minor repair or patch (visible mending)','Holes, tears and worn spots'],['Button replacement','Missing or mismatched'],['Suit jacket sleeve shortening','A blazer that fits at the shoulder']];
+  $('opfixes').innerHTML = OPSHOP.map(([label,why]) => { const p = PRICES.find(x => x[1] === label); return p ? `<div class="fix"><span>${label.replace(' (original finish kept)','')}<small>${why}</small></span><b>from ${money(p[2])}</b></div>` : ''; }).join('');
 
   // estimator
   const qty = PRICES.map(() => 0);
